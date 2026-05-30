@@ -1,0 +1,113 @@
+[2026-05-30] FastAPI document system scaffold progress
+
+Completed steps:
+1. Checked workspace state (empty directory).
+2. Created project directory tree and empty file scaffold.
+3. Added pyproject.toml (Python 3.12, uv, FastAPI, SQLAlchemy, Alembic, Pydantic v2, asyncpg, dev tools).
+4. Added .env.example minimal configuration.
+5. Added docker-compose.yml with app + PostgreSQL services and healthcheck.
+6. Added Dockerfile (Python 3.12 slim, uv install, app startup).
+7. Implemented structured settings module (app/core/config.py).
+8. Implemented logging setup module (app/core/logging.py).
+9. Implemented async SQLAlchemy setup (app/core/database.py).
+10. Implemented model base + placeholder Document/Chunk models.
+11. Implemented placeholder repositories.
+12. Implemented storage abstract interface + local filesystem implementation.
+13. Implemented placeholder document processing worker.
+14. Implemented API placeholder routes + health endpoint.
+15. Implemented FastAPI app factory and route wiring.
+16. Implemented Alembic async-compatible env and alembic.ini.
+17. Added Alembic script template (script.py.mako).
+18. Added placeholder schemas.
+19. Added minimal health test scaffold.
+20. Added README scaffold.
+
+Status:
+- Business logic intentionally not implemented.
+- Scaffold is layered and async-first as requested.
+
+[2026-05-30] Step 22 consistency check
+- Verified presence of required scaffold files: PASS (OK)
+- Verified key entrypoint strings: PASS
+- Noted route-string check caveat:
+  - '/documents/upload' is composed by router prefix '/documents' + route '/upload'
+  - Full literal '/documents/upload' may not appear as a single string in source
+
+[2026-05-30] Project tree snapshot
+.
+./.env.example
+./Dockerfile
+./README.md
+./alembic
+./alembic.ini
+./alembic/env.py
+./alembic/script.py.mako
+./alembic/versions
+./app
+./app/__init__.py
+./app/api
+./app/api/__init__.py
+./app/api/dependencies.py
+./app/api/routes
+./app/api/routes/__init__.py
+./app/api/routes/documents.py
+./app/api/routes/health.py
+./app/api/routes/search.py
+./app/core
+./app/core/__init__.py
+./app/core/config.py
+./app/core/database.py
+./app/core/logging.py
+./app/infrastructure
+./app/infrastructure/__init__.py
+./app/main.py
+./app/models
+./app/models/__init__.py
+./app/models/base.py
+./app/models/chunk.py
+./app/models/document.py
+./app/repositories
+./app/repositories/__init__.py
+./app/repositories/base.py
+./app/repositories/chunk_repository.py
+./app/repositories/document_repository.py
+./app/schemas
+./app/schemas/__init__.py
+./app/schemas/document.py
+./app/schemas/search.py
+./app/services
+./app/services/__init__.py
+./app/services/chunking
+./app/services/chunking/__init__.py
+./app/services/indexing
+./app/services/indexing/__init__.py
+./app/services/parsing
+./app/services/parsing/__init__.py
+./app/services/search
+./app/services/search/__init__.py
+./app/services/storage
+./app/services/storage/__init__.py
+./app/services/storage/interfaces.py
+./app/services/storage/local.py
+./app/workers
+./app/workers/__init__.py
+./app/workers/document_worker.py
+./docker-compose.yml
+./pyproject.toml
+./storage
+./tests
+./tests/__init__.py
+./tests/test_health.py
+./work.log
+
+[2026-05-30] Step 26-33 execution log
+- Step 26: `uv run pytest -q` failed because `uv` was not installed.
+- Step 27: Installed uv (0.11.17) after elevated network permission.
+- Step 28: Verified uv availability in current shell via PATH update.
+- Step 29: pytest failed due to hatch packaging mismatch (project name vs package dir).
+- Step 30: Fixed packaging by adding:
+  [tool.hatch.build.targets.wheel]
+  packages = ["app"]
+- Step 31: pytest failed because required `DATABASE_URL` missing in test env.
+- Step 32: Updated `tests/test_health.py` to set minimal DATABASE_URL via environment.
+- Step 33: Re-ran tests successfully: `1 passed in 0.15s`.
